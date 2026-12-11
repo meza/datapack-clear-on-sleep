@@ -20,7 +20,7 @@ env:
   # renovate: datasource=npm depName=conventional-changelog-conventionalcommits
   CONVENTIONAL_CHANGELOG_CONVENTIONALCOMMITS_VERSION: "9.3.1"
   # renovate: datasource=npm depName=@semantic-release/github
-  SEMANTIC_RELEASE_GITHUB_VERSION: "12.0.9"
+  SEMANTIC_RELEASE_GITHUB_VERSION: "12.0.11"
   # renovate: datasource=npm depName=@semantic-release/changelog
   SEMANTIC_RELEASE_CHANGELOG_VERSION: "7.0.0"
   # renovate: datasource=npm depName=@semantic-release/exec
@@ -38,7 +38,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: "🔃 Use Latest Node.js"
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26.15.0
 
@@ -74,7 +74,7 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: npx semantic-release
 
-      - uses: Kir-Antipov/mc-publish@52307b03863581dec6b652b83e597aec02ebb075 # v3.3.1
+      - uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
         name: "🚀 Publish on modrinth"
         if: ${{ steps.get-next-version.outputs.new-release-published == 'true' }}
         with:
